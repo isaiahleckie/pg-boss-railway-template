@@ -1,0 +1,17 @@
+{
+  "name": "pg-boss-railway-starter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal Railway starter: a pg-boss worker plus the official @pg-boss/dashboard in one app service.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "@pg-boss/dashboard": "1.16.0",
+    "pg-boss": "12.41.0"
+  }
+}

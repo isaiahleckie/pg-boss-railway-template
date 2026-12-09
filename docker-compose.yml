@@ -1,0 +1,40 @@
+# LOCAL TESTING ONLY. Not used by Railway.
+#
+# WARNING: This file uses publicly documented default credentials and is meant
+# for local development only. Never deploy it to a public host. Override the
+# credentials via a local .env file (see .env.example) and keep the
+# loopback-only port bindings below.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-pgboss}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pgboss}
+      POSTGRES_DB: ${POSTGRES_DB:-pgboss}
+    ports:
+      # Loopback only: the app reaches the DB over the compose network, so
+      # nothing needs to listen on all host interfaces.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-pgboss} -d ${POSTGRES_DB:-pgboss}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-pgboss}:${POSTGRES_PASSWORD:-pgboss}@db:5432/${POSTGRES_DB:-pgboss}
+      PGBOSS_DASHBOARD_AUTH_USERNAME: ${PGBOSS_DASHBOARD_AUTH_USERNAME:-admin}
+      PGBOSS_DASHBOARD_AUTH_PASSWORD: ${PGBOSS_DASHBOARD_AUTH_PASSWORD:-admin}
+    ports:
+      # The dashboard listens on 3000 by default; expose it on loopback only.
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
