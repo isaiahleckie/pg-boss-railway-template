@@ -20,7 +20,7 @@ entrypoint.
 
 ## Quick start
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/haqhQq)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/pg-boss)
 
 Click the button. Railway provisions a **Postgres** database and this app, and
 connects them. That's it — the app starts a worker on the `example` queue and
